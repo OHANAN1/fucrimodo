@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fucrimodo"
-version = "1.0.0"
+version = "1.0.1"
 description = "Find Unknown Crystals by Inversion of ML Optimized Descriptors"
 authors = [
   {name = "Louis Böhm", email =  "louis.boehm@gmx.de"},
@@ -17,7 +17,7 @@ readme = "README.md"
 keywords = ["tools", "fucrimodo", "Material Science", "Descriptor", "SOAP"]
 classifiers = [
     "Programming Language :: Python :: 3",
-    "Operating System :: Unix based",
+	"Operating System :: POSIX :: Linux",
     "Intended Audience :: Science/Research",
     "Topic :: Scientific/Engineering :: Physics"
 ]
@@ -47,6 +47,9 @@ Documentation = "https://fucrimodo.readthedocs.io"
 # Adds fucrimodo.__main__() in the executables path
 [project.scripts]
 fucrimodo = "fucrimodo.__main__:main"
+
+[tool.setuptools.package-dir]
+"" = "src"
 
 [tool.setuptools.packages.find]
 where = ["src"]
