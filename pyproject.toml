@@ -41,7 +41,7 @@ test = ['pytest == 9.1.1']
 dev = ['isort >= 8.0.1', 'black >= 26.5.1', 'pyright >= 1.1.411']
 
 [project.urls]
-Repository = "https://git.physik.hu-berlin.de/boehmlou/fucrimodo"
+Repository = "https://github.com/OHANAN1/fucrimodo"
 Documentation = "https://fucrimodo.readthedocs.io"
 
 # Adds fucrimodo.__main__() in the executables path

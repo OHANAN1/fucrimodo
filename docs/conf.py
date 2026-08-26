@@ -34,3 +34,11 @@ nbsphinx_execute = "auto"
 html_theme = "sphinx_rtd_theme"
 hhtml_static_path = ["_static"]
 html_css_files = ["custom.css"]
+
+html_context = {
+    "display_github": True,
+    "github_user": "OHANAN1",
+    "github_repo": "fucrimodo",
+    "github_version": "main",
+    "conf_py_path": "/docs/",  # path from repo root to docs root
+}

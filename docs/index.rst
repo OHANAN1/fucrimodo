@@ -10,7 +10,7 @@
 
 
 .. image:: _static/Fujimoto_legal.png
-   :alt: Fujimoto from the Movie Ponyo by Studio Ghibli (source: https://www.ghibli.jp/works/ponyo/)
+   :alt: Fujimoto from the Movie Ponyo by Studio Ghibli (source: `https://www.ghibli.jp/works/ponyo/`__)
    :width: 200px
    :align: center
 
@@ -30,6 +30,9 @@ global SOAP descriptor with the help of a novel multi-stage genetic algorithm
 Please start by reading the :ref:`about` section to learn about the basic
 principles of the program, and then continue to the :ref:`getting-started`
 section for installation instructions and tutorials.
+
+The source for this project is hosted on `Github <https://github.com/OHANAN1/fucrimodo>`__.
+
 
 
 .. toctree::

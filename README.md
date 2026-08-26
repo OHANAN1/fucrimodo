@@ -12,9 +12,10 @@
 
 **FUCrIMODo** is a scientific framework for recovering atomic structures from
 machine-learning descriptors. It is built around a novel multi-stage Genetic
-Algorithm (GA). The method and program are introduced in [TODO: MISSING].
-FUCrIMODo comes with an inversion algorithm for the global SOAP descriptor out
-of the box, and more descriptors are on the way or can be added by you!
+Algorithm (GA). The method and program are introduced in [this
+publication](https://arxiv.org/abs/2608.23381).  FUCrIMODo comes with an
+inversion algorithm for the global SOAP descriptor out of the box, and more
+descriptors are on the way or can be added by you!
 
 ## Table of Contents
 
@@ -28,6 +29,7 @@ of the box, and more descriptors are on the way or can be added by you!
 - [Contact](#contact)
 - [Authors and acknowledgment](#authors-and-acknowledgment)
 - [License](#license)
+- [Citation](#citation)
 
 ## Requirements
 
@@ -57,7 +59,7 @@ Or to install the development version:
 pip install git+git@github.com:OHANAN1/fucrimodo.git
 ```
 
-For more detailed instructions, including setup with `uv` and `conda`, please refer to the documentation at [TODO: MISSING].
+For more detailed instructions, including setup with `uv` and `conda`, please refer to the [documentation](https://fucrimodo.readthedocs.io/en/latest/index.html).
 
 ## Tutorials
 
@@ -82,8 +84,8 @@ To learn how to configure the CLI tool or use fucrimodo as a library, you can wo
 
 ## Documentation
 
-The documentation is hosted at [TODO: MISSING]. It includes additional tutorials
-and documents the API of fucrimodo.
+The documentation is hosted at [read the docs](https://fucrimodo.readthedocs.io/en/latest/index.html).
+It includes additional tutorials and documents the API of fucrimodo.
 
 To build it yourself, first install the dependencies:
 
@@ -134,7 +136,20 @@ The program is licensed with the Apache 2.0 license.
 ## Citation
 
 If you use this program in a scientific publication please add the following citation:
-[TODO: MISSING]
+(This is the preprint)
+
+``` bibtex
+@article{FUCrIMODo_Boehm_2026,
+  author = {Boehm, Louis and Kuban, Martin and Draxl, Claudia},
+  eprint = {2608.23381v1},
+  eprintclass = {cond-mat.mtrl-sci},
+  eprinttype = {arxiv},
+  title = {FUCrIMODo: structure recovery from atomistic descriptors via multi-stage genetic algorithms},
+  month = {8},
+  year = {2026},
+  url = {http://arxiv.org/abs/2608.23381v1},
+}
+```
 
 ## Little Reward
 
