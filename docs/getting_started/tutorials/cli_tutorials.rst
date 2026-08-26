@@ -28,7 +28,7 @@ A typical lab looks like this::
 
    fucrimodo_lab
    ├── configs
-   │   ├── analysis
+   │   ├── analyse
    │   ├── run
    │   └── utils
    ├── data
