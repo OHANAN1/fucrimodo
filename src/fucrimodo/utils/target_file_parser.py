@@ -2,13 +2,30 @@ import json
 from pathlib import Path
 from typing import Any
 import warnings
+import inspect
 
 import numpy as np
 
+from dscribe.descriptors.descriptor import Descriptor
 from fucrimodo.customs.global_soap_target import GlobalSOAP
 
 type JSONKey = str | int | float | bool | None
 
+def _discover_dscribe_descriptors() -> dict[str, type[Descriptor]]:
+    """Map class name -> class for every concrete DScribe descriptor."""
+    import dscribe.descriptors
+    registry = {}
+    for name, obj in vars(dscribe.descriptors).items():
+        if (
+            inspect.isclass(obj)
+            and issubclass(obj, Descriptor)
+            and not inspect.isabstract(obj)  # skips Descriptor, DescriptorGlobal, DescriptorLocal
+        ):
+            registry[name] = obj
+    return registry
+
+
+DSCRIBE_DESCRIPTORS = _discover_dscribe_descriptors()
 
 def save_to_target_file(
     features: list | np.ndarray,
@@ -18,7 +35,7 @@ def save_to_target_file(
     additional_notes: str | dict[str, Any] | None = None,
 ) -> None:
     """
-    Saves the SOAP feature vector as well as the parameters of the SOAP object
+    Saves the Descriptor feature vector as well as the parameters of the Descriptor object
     in a json file.
 
     Given file-path must end with .json extension
@@ -52,7 +69,7 @@ def save_to_target_file(
         json.dump(soap_features_input, f)
 
 
-def load_target_file(save_path: str) -> tuple[GlobalSOAP, list, str]:
+def load_target_file(save_path: str) -> tuple[GlobalSOAP | Descriptor, list, str]:
     """Load the information saved in a target file.
 
     The target file should be a json file with the following fields:
@@ -112,9 +129,14 @@ def load_target_file(save_path: str) -> tuple[GlobalSOAP, list, str]:
         # To allow loading files with old descriptor name also
         warnings.warn("Using old API for GlobalSOAP: CustomSOAP")
         descriptor_object = GlobalSOAP(**target_dict["parameters"])
+    elif target_dict["descriptor_name"] in DSCRIBE_DESCRIPTORS:
+        descriptor_object = DSCRIBE_DESCRIPTORS[
+            target_dict["descriptor_name"]
+        ](**target_dict["parameters"])
     else:
         raise NotImplementedError(
-            f"Descriptor {target_dict['descriptor_name']} is not implemented"
+            f"Descriptor {target_dict["descriptor_name"]} is not implemented. Supported: "
+            f"{sorted(DSCRIBE_DESCRIPTORS) + ['GlobalSOAP']}"
         )
 
     return (
