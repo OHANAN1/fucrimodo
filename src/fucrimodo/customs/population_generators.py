@@ -2,13 +2,14 @@ import logging
 from collections.abc import Iterable
 from logging import Logger
 from multiprocessing import Pool
-from typing import Sequence
+from typing import Any, Sequence
 
 import ase
 import numpy as np
 from pyxtal import pyxtal
 from pyxtal.symmetry import Group
 from pyxtal.tolerance import Tol_matrix
+from dscribe.descriptors.descriptor import Descriptor
 
 from ..core import Individual
 from ..core import utils as core_utils
@@ -159,7 +160,7 @@ class RandomSampleCrystalPopulation(PopulationGenerator):
     can be produced, the returned list is extended by randomly copying
     existing individuals.
 
-    :param soap_obj: SOAP descriptor object used to guide the sampling.
+    :param descriptor_obj: SOAP descriptor object used to guide the sampling.
     :param target_features: Target feature vector to guide the sampling.
     :param closest_distances: Closest-distance constraints used during crystal
         generation.
@@ -183,13 +184,14 @@ class RandomSampleCrystalPopulation(PopulationGenerator):
 
     def __init__(
         self,
-        soap_obj: GlobalSOAP,
-        target_features: np.ndarray,
+        descriptor_obj: GlobalSOAP | Descriptor,
+        target_features: np.ndarray | Any,
         closest_distances: CustomClosestDistances,
         n_atoms,
         fitness_functions: (
             Sequence[FitnessFunction | tuple[FitnessFunction, float]] | FitnessFunction
         ),
+        present_species: list[str],
         n_samples: int = 1000,
         n_jobs: int = 1,
         exclude_space_groups: Iterable[int] | None = [
@@ -204,7 +206,7 @@ class RandomSampleCrystalPopulation(PopulationGenerator):
             rng = np.random.default_rng()
         self._rng = rng
 
-        self.soap_obj = soap_obj
+        self.descriptor_obj = descriptor_obj
         self.target_features = target_features
         self.closest_distances = closest_distances
         self.fitness_functions = fitness_functions
@@ -213,14 +215,8 @@ class RandomSampleCrystalPopulation(PopulationGenerator):
         self.exclude_space_groups = exclude_space_groups
         self.n_atoms = n_atoms
         self.logger = logger
-
+        self.present_species = present_species
         self.possible_space_groups = self._get_possible_space_groups(n_atoms)
-
-        # Get species present in soap, sorted by their estimated apperance
-        self.present_species = soap_obj.get_present_species(
-            feature_vector=target_features,
-            sort_by_appearance=True,
-        )
 
         # Generate unique seeds for sampling
         # Do this in init so recalling the generate individuals method always

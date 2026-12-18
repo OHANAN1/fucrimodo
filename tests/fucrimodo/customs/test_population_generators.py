@@ -1,6 +1,7 @@
 import ase
 import numpy as np
 import pytest
+from dscribe.descriptors import MBTR
 
 from fucrimodo.customs.population_generators import (
     RandomSampleCrystalPopulation,
@@ -57,7 +58,11 @@ class TestRandomSampleCrystalPopulation:
     ):
         target_features = periodic_soap_obj.create(ind_slab, n_jobs=1)
         return RandomSampleCrystalPopulation(
-            soap_obj=periodic_soap_obj,
+            descriptor_obj=periodic_soap_obj,
+            present_species=periodic_soap_obj.get_present_species(
+                target_features,
+                sort_by_appearance=True,
+            ),
             target_features=target_features,
             closest_distances=closest_distances,
             n_atoms=2,
@@ -69,7 +74,11 @@ class TestRandomSampleCrystalPopulation:
         )
 
     def test___init__(
-        self, random_sample_crystal_population: RandomSampleCrystalPopulation
+        self,
+        random_sample_crystal_population: RandomSampleCrystalPopulation,
+        ind_slab,
+        closest_distances,
+        example_fitness,
     ):
         assert len(random_sample_crystal_population.possible_space_groups) > 0
 
@@ -78,6 +87,30 @@ class TestRandomSampleCrystalPopulation:
         assert hasattr(random_sample_crystal_population, "present_species")
         assert len(random_sample_crystal_population.present_species) == 1
         assert "H" in random_sample_crystal_population.present_species
+
+        # Test if other descriptors can be used
+        desc = MBTR(
+            species=["H"],
+            periodic=True,
+            geometry={"function": "inverse_distance"},
+            grid={"min": 0, "max": 1.0, "sigma": 0.02, "n": 200},
+            weighting={"function": "exp", "scale": 1.0, "threshold": 1e-3},
+            sparse=False,
+        )
+        desc.normalization = "l2"
+        features = desc.create(ind_slab)
+        assert RandomSampleCrystalPopulation(
+            present_species=list(set(ind_slab.get_chemical_symbols())),
+            descriptor_obj=desc,
+            target_features=features,
+            closest_distances=closest_distances,
+            n_atoms=2,
+            fitness_functions=example_fitness,
+            n_jobs=1,
+            exclude_space_groups=[1],
+            rng=np.random.default_rng(42),
+            n_samples=10,
+        )
 
     def test__get_possible_space_groups(
         self, random_sample_crystal_population: RandomSampleCrystalPopulation

@@ -45,7 +45,7 @@ class TestRunner:
             config_path=None,
         )
 
-        expected_path = os.path.join("configs", "analysis", "stage", "default.py")
+        expected_path = os.path.join("configs", "analyse", "stage", "default.py")
         mock_config_script.assert_called_once_with(expected_path)
         assert runner.show is False  # because save_dir is provided
         assert runner.row == 5
