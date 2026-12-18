@@ -45,6 +45,11 @@ class GlobalSOAP:
         average: Literal["inner", "outer"] = "inner",
         sigma: float = 1.0,
         periodic: bool = True,
+        rbf: str = "gto",
+        compression: dict = {"mode": "off", "species_weighting": None},
+        weighting: object | None = None,
+        sparse: bool = False,
+        dtype: str = "float64",
     ) -> None:
 
         # Ensure that averaging is set, else its not a global soap
@@ -58,6 +63,11 @@ class GlobalSOAP:
         self.sigma = sigma
         self.periodic = periodic
         self.average = average
+        self.compression = compression
+        self.weighting = weighting
+        self.dtype = dtype
+        self.rbf = rbf
+        self.sparse = sparse
 
         # Convert the int species to string species
         str_species: list[str] = []
@@ -79,7 +89,9 @@ class GlobalSOAP:
             sigma=sigma,
             periodic=periodic,
             average=average,
-            sparse=False,
+            sparse=sparse,
+            compression=compression,
+            weighting=weighting,
         )
 
     @property
@@ -93,15 +105,18 @@ class GlobalSOAP:
         :return: Dictionary of initialisation parameters that can be passed to
             :class:`GlobalSOAP` to recreate the object.
         """
-        return {
-            "r_cut": self.r_cut,
-            "n_max": self.n_max,
-            "l_max": self.l_max,
-            "species": self.species,
-            "sigma": self.sigma,
-            "periodic": self.periodic,
-            "average": self.average,
-        }
+        return dict(
+            r_cut=self.r_cut,
+            n_max=self.n_max,
+            l_max=self.l_max,
+            species=self._species,
+            sigma=self.sigma,
+            periodic=self.periodic,
+            average=self.average,
+            sparse=self.sparse,
+            compression=self.compression,
+            weighting=self.weighting,
+        )
 
     def __is_valid(self, structure: ase.Atoms) -> bool:
         if not isinstance(structure, ase.Atoms):
