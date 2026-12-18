@@ -168,6 +168,8 @@ class RandomSampleCrystalPopulation(PopulationGenerator):
     :param fitness_functions: Fitness function(s) to evaluate. Can be a single
         :class:`FitnessFunction` or a sequence of functions, optionally paired
         with weights.
+    :param present_species: All species that are allowed to be present in the
+        target. Sort by probable likelyhood of apperance.
     :param n_samples: Number of random crystals to sample, defaults to 1000.
         Note: A high sample number leads to a more diverse population. This is
         desirable. (`The creation of a single [crystal] comes from a huge number

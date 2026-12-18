@@ -182,7 +182,11 @@ n_cores = 16
 # Generate a population using estimates based on the SOAP descriptor
 from fucrimodo.customs.population_generators import RandomSampleCrystalPopulation
 population_generator = RandomSampleCrystalPopulation(
-    soap_obj=soap_obj,
+    present_species=soap_obj.get_present_species(
+        target_features,
+        sort_by_appearance=True,
+    ),
+    descriptor_obj=soap_obj,
     target_features=target_features,
     closest_distances=closest_distances,
     fitness_functions=similarity_fitnesses,
