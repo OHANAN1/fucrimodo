@@ -72,3 +72,8 @@ markers = [
 
 # High verbosity and short tracebacks
 addopts = "-v --tb=short"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
