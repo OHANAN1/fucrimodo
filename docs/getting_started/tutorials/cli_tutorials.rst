@@ -62,6 +62,7 @@ target file (.json):
 .. code-block:: bash
 
    fucrimodo utils \
+       -c configs/utils/create_target_file_data.py \
        -a atoms_path=data/raw/simple-target.xyz \
        -a save_path=data/raw/simple-target.json
 
